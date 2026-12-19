@@ -12,7 +12,7 @@ OUT=${OUT:A}
 MIN=${MACOSX_DEPLOYMENT_TARGET:-26.5}
 CONFIG=(
   --prefix="$OUT" --install-name-dir=@rpath --cc="xcrun clang" --arch=arm64
-  --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN"
+  --extra-cflags="-mmacosx-version-min=$MIN" --extra-ldflags="-mmacosx-version-min=$MIN -Wl,-rpath,@loader_path"
   --enable-shared --disable-static --disable-autodetect --disable-everything --disable-programs --disable-doc
   --disable-network --disable-avdevice --disable-avfilter --disable-swscale --disable-swresample --disable-debug
   --enable-pthreads --enable-demuxer=asf --enable-parser=vc1
